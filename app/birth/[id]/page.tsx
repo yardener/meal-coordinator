@@ -203,6 +203,7 @@ export default function BirthPage() {
   function getDaySlot(date: string) { return slots.filter(s => s.slot_date === date) }
   function isDayBooked(date: string) {
     const daySlots = getDaySlot(date)
+    if (!birth) return false
     if (birth.meal_preference === 'both') return daySlots.length > 0
     return mealTypes.every(t => daySlots.some(s => s.meal_type === t))
   }
